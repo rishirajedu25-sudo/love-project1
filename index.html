@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #ffe6f0;
+}
+button {
+    padding: 12px 22px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🎮 Choose Your Moment 😌</h2>
+
+<button onclick="openPopup('Virtual Date')">Virtual Date 🌙</button>
+<button onclick="openPopup('Surprise Gift')">Surprise Gift 🎁</button>
+<button onclick="openPopup('Special Moment')">Special Moment 💌</button>
+
+<script>
+function openPopup(type) {
+
+    let newWin = window.open("", "", "width=650,height=500");
+
+    let bg = "";
+    let text = "";
+    let music = "";
+
+    if(type === "Virtual Date") {
+        bg = "hill.jpg";
+        text = "🌙 Just you and me… in a quiet place in the mountains.Waterfalls nearby , a faint sound coming to our ears.We look into each other's eyes , hold hands and enjoy the present moment. No distractions, no noise… just your smile and the way it makes everything feel perfect ❤️";
+        music = "a (1).mp3";
+    }
+
+    if(type === "Surprise Gift") {
+        bg = "gbi.jpg";
+        text = "🎁 This is more of a virtual gift with a twisted metaphor.. You're my life long special gift and i wish to keep you mine for the rest of our lives ❤️"
+        music = "a (2).mp3";
+    }
+
+    if(type === "Special Moment") {
+        bg = "gbi.jpg";
+        text = "💌 You don’t even know how much you change my days. Even the simplest moments feel special when am with you ofcourse… just because you’re in them , coz at the end of the day I love my girl more than anything else ❤️";
+        music = "a (3).mp3";
+    }
+
+    newWin.document.write(`
+    <html>
+    <head>
+    <title>${type}</title>
+
+    <style>
+    body {
+        margin: 0;
+        background: white;
+        color: black;
+        font-family: Arial;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    img {
+        max-width: 50%;
+        height: auto;
+        border-radius: 15px;
+        margin-top: 60px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .text {
+        position: absolute;
+        top: 15px;
+        width: 100%;
+        text-align: center;
+        font-size: 24px;
+    }
+    </style>
+
+    </head>
+
+    <body onclick="playMusic()">
+
+    <div class="text">${text}</div>
+
+    <img src="${bg}">
+
+    <audio id="music" loop>
+      <source src="${music}">
+    </audio>
+
+    <script>
+    function playMusic() {
+        let audio = document.getElementById("music");
+        audio.play();
+    }
+    <\/script>
+
+    </body>
+    </html>
+    `);
+}
+</script>
+
+</body>
+</html>
